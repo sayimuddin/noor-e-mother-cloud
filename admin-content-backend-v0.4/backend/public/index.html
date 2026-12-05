@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noor-e-Mother Admin</title><link rel="stylesheet" href="admin.css"></head><body>
+<main><h1>Noor-e-Mother Admin Dashboard</h1>
+<section><input id="base" placeholder="Backend API Base URL" class="wide"><input id="token" type="password" placeholder="Firebase ID token (auto when same-origin)" class="wide"><button id="loginBtn">Firebase Session</button><button id="healthBtn">API status</button><button id="overviewBtn">Overview</button><pre id="status"></pre></section>
+<section><h3>User Management</h3><input id="q" placeholder="Search email/name/UID"><button id="searchBtn">Search Users</button><div id="users"></div><pre id="userDetail"></pre></section>
+<section><h3>Islamic Content Management</h3><input id="type" placeholder="type"><input id="id" placeholder="id"><textarea id="payload" rows="4" placeholder='{"title_bn":"...","body_bn":"..."}'></textarea><button id="saveBtn">Save content</button><button id="contentListBtn">Load content</button><div id="contentList"></div><pre id="out"></pre></section>
+<section><h3>Push Notifications</h3><input id="topic" placeholder="topic"><input id="noticeTitle" placeholder="title"><input id="noticeBody" placeholder="message"><button id="notifyBtn">Send topic notification</button><pre id="notifyOut"></pre></section>
+<section><h3>Audit log</h3><button id="auditBtn">Load audit</button><pre id="audit"></pre></section></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="admin.js"></script></body></html>

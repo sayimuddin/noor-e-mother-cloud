@@ -1,0 +1,1 @@
+The sync script uses the official QuranEnc tafsir catalogue and saves all 114 surah responses for each listed tafsir edition to SQLite. Bengali availability is provider-dependent; no translation/tafsir is fabricated.

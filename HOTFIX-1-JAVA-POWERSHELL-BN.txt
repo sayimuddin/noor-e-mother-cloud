@@ -1,0 +1,22 @@
+NOOR-E-MOTHER AUTO APK BUILDER — HOTFIX 1
+
+সমস্যা:
+Windows PowerShell 5.1-এ java.exe -version স্বাভাবিকভাবে STDERR-এ version লেখে।
+পুরোনো build script PowerShell native stderr-কে error ধরে Java 17 থাকা সত্ত্বেও থেমে যাচ্ছিল।
+
+সমাধান:
+- Java version এখন cmd.exe দিয়ে capture করা হয়।
+- Android Studio bundled JBR, JAVA_HOME, STUDIO_JDK এবং PATH থেকে Java খোঁজা হয়।
+- এই Android project-এর জন্য JDK 17 অথবা 21 যাচাই করা হয়।
+- Gradle ও SDK Manager-ও cmd.exe wrapper দিয়ে চালানো হয়, যাতে PowerShell 5.1-এর stderr আচরণে অকারণে থেমে না যায়।
+- Gradle download-এর জন্য TLS 1.2 সক্রিয় করা হয়েছে।
+
+ব্যবহার:
+1. পুরোনো extracted setup folder-এর বদলে এই HOTFIX ZIP সম্পূর্ণ নতুন ফোল্ডারে Extract করুন।
+2. START-APK.bat ডাবল-ক্লিক করুন।
+3. Build ব্যর্থ হলে নতুন BUILD-LOG.txt পাঠান।
+
+গুরুত্বপূর্ণ:
+এই hotfix Java version detection-এর নির্দিষ্ট বাধা দূর করে। Android SDK package, Google Firebase Android config,
+network access, Android source integration এবং app feature completeness আলাদা করে যাচাই করতে হবে।
+এটি Windows-এ বাস্তব Gradle build চালিয়ে পরীক্ষা করা হয়নি।

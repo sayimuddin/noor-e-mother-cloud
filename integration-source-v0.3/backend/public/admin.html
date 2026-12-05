@@ -1,0 +1,20 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor-e-Mother Admin</title>
+<style>
+body{font-family:system-ui;background:#f3f7f4;color:#173c31;margin:0;padding:24px}main{max-width:900px;margin:auto;background:white;padding:24px;border-radius:18px}
+h1{color:#075b46}input,button{padding:12px;border:1px solid #bbb;border-radius:8px;margin:5px}button{background:#075b46;color:white}
+pre{white-space:pre-wrap;background:#eef4f0;padding:16px;border-radius:10px}
+</style><main><h1>Noor-e-Mother Admin</h1>
+<p>Firebase ID token দিয়ে secure admin API access করুন। Token browser storage-এ সংরক্ষণ করা হয় না।</p>
+<label>Firebase ID Token <input id="token" type="password" style="width:70%"></label>
+<label>API Base URL <input id="base" value="http://localhost:8080" style="width:70%"></label>
+<button id="load">Load Summary</button><pre id="out">Admin API ready.</pre>
+<script>
+document.getElementById('load').onclick=async()=>{
+ const t=document.getElementById('token').value,b=document.getElementById('base').value;
+ const o=document.getElementById('out'); o.textContent='Loading…';
+ try{const r=await fetch(b+'/api/admin/summary',{headers:{Authorization:'Bearer '+t}});
+ const d=await r.json();o.textContent=JSON.stringify(d,null,2)}
+ catch(e){o.textContent='Connection error: '+e.message}
+};
+</script></main></html>

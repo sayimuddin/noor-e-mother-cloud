@@ -1,0 +1,35 @@
+{
+  "hadith": {
+    "id": "string",
+    "arabic": "string",
+    "translation_bn": "string",
+    "source": "HadeethEnc.com",
+    "version": "string",
+    "reference": "string",
+    "grade": "string",
+    "fetched_at": "ISO-8601"
+  },
+  "tafsir": {
+    "surah_id": "number",
+    "ayah_number": "number",
+    "tafsir_id": "number",
+    "text": "string",
+    "publisher": "string",
+    "language": "bn|en|ar",
+    "reviewed_at": "ISO-8601"
+  },
+  "prophet_biography": {
+    "slug": "string",
+    "name_bn": "string",
+    "body_bn": "string",
+    "quran_references": [
+      "string"
+    ],
+    "hadith_references": [
+      "string"
+    ],
+    "reviewer": "string",
+    "reviewed_at": "ISO-8601",
+    "status": "draft|reviewed|published"
+  }
+}

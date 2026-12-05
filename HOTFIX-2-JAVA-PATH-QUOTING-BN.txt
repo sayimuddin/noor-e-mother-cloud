@@ -1,0 +1,17 @@
+NOOR-E-MOTHER AUTO APK BUILDER — HOTFIX 2
+
+এই সংস্করণে আগের BAT-এর Java path quoting bug ঠিক করা হয়েছে।
+আগে cmd.exe-তে nested quote দিয়ে java.exe চালানোর চেষ্টা হচ্ছিল; C:\Program Files-এর মতো
+space থাকা path-এ সেটি ভেঙে যাচ্ছিল। এখন PowerShell সরাসরি executable path invoke করে।
+
+যা করা হয়েছে:
+- JAVA_HOME, STUDIO_JDK, Android Studio JBR এবং PATH থেকে Java খোঁজা।
+- Java version output PowerShell pipeline-এ STDERR সহ capture করা।
+- Java 17/21 যাচাই।
+- Java executable path-এ space থাকলেও command ভাঙবে না।
+
+সীমাবদ্ধতা:
+- এই ZIP-এ source code ও builder script আছে; আপনার Windows PC-তে বাস্তব Android build এখানে চালিয়ে যাচাই করা সম্ভব নয়।
+- Android SDK Platform/Build Tools, network download, Firebase google-services.json এবং Android source compile error থাকলে
+  সেগুলো আলাদা করে ঠিক করতে হবে। SDK license acceptance প্রথমবার ব্যবহারকারীর সম্মতি চাইতে পারে।
+- Build success হলে debug APK তৈরি হবে; Play Store release signing আলাদা কাজ।

@@ -1,0 +1,17 @@
+NOOR-E-MOTHER AUTO APK BUILDER — HOTFIX 3
+
+তোমার Windows-এ Java 25 আছে। আগের builder শুধু Java 17/21 গ্রহণ করছিল, কিন্তু
+নিজে থেকে Java 21 বসানোর ব্যবস্থা ছিল না। এই সংস্করণে সেই ঘাটতি ঠিক করা হয়েছে।
+
+নতুন আচরণ:
+1. আগে JAVA_HOME / Android Studio JBR / PATH থেকে Java 17 বা 21 খুঁজবে।
+2. Java 25 থাকলে সেটিকে Gradle-এর জন্য ব্যবহার করবে না।
+3. Compatible Java না পেলে Adoptium Temurin JDK 21 ZIP স্বয়ংক্রিয়ভাবে ডাউনলোড করবে।
+4. ZIP-টি প্রজেক্টের .tools ফোল্ডারে Extract করে সেই JDK দিয়ে Build চালাবে।
+5. পরেরবার একই JDK আবার ডাউনলোড করবে না।
+
+নেটওয়ার্ক সংযোগ লাগবে। অফিস/স্কুল নেটওয়ার্কে Adoptium download block থাকলে download ব্যর্থ হতে পারে।
+এছাড়া Android SDK Platform 35 ও Build Tools 35.0.0, Gradle download, এবং Firebase Android
+config-এর মতো অন্যান্য dependency-র নিজস্ব শর্ত আছে। এগুলো এই JDK hotfix নিজে থেকে মেটায় না।
+এই পরিবেশে Windows-এ সম্পূর্ণ APK Build চালানো সম্ভব হয়নি; তাই ZIP integrity ও script text
+পরীক্ষা করা হয়েছে, Windows runtime build test নয়।

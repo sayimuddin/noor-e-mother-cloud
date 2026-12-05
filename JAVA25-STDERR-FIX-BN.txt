@@ -1,0 +1,18 @@
+NOOR-E-MOTHER v0.8.9 — JAVA VERSION STDERR FIX
+
+আগের v0.8.8-এ Windows PowerShell 5.1-এর সমস্যা ছিল:
+java.exe -version নিজের version তথ্য STDERR-এ লেখে। PowerShell-এ
+$ErrorActionPreference='Stop' থাকলে সেটি NativeCommandError হয়ে Setup বন্ধ
+করতে পারত। এই সংস্করণে Java version output cmd.exe দিয়ে capture করা হয়েছে,
+যাতে Java 25 থাকলেও compatible JDK 17/21 খোঁজার কাজ বন্ধ না হয়।
+
+Java 25 আনইনস্টল করার দরকার নেই। Setup JDK 17/21 খুঁজবে/ইনস্টল করার চেষ্টা করবে।
+
+চালানোর নিয়ম:
+1. পুরোনো extracted folder মুছে নতুন ZIP extract করুন।
+2. SETUP-NOOR-E-MOTHER.bat-এ Right click > Run as administrator দিন।
+3. Error হলে সম্পূর্ণ নতুন SETUP-LOG.txt পাঠান।
+
+পরীক্ষা:
+- ZIP integrity পরীক্ষা করা হয়েছে।
+- এই পরিবেশে Windows PowerShell 5.1 / Android SDK runtime build চালানো সম্ভব হয়নি।

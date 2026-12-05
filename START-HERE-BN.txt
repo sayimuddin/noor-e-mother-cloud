@@ -1,0 +1,26 @@
+NOOR-E-MOTHER — ONE CLICK APK BUILD PACKAGE
+
+১) ZIP ফাইলটি সম্পূর্ণ Extract করুন।
+২) Windows PC-তে Android Studio, Android SDK Platform 35 এবং JDK 17/21 ইনস্টল থাকতে হবে।
+৩) Firebase Native Google Login চাইলে Firebase Console থেকে Android app (package: com.nooremother.app)-এর google-services.json ডাউনলোড করে এখানে রাখুন:
+   integration-source-v0.3\android\app\google-services.json
+   এটি না থাকলেও APK build হবে, কিন্তু Native Google Login কাজ করবে না।
+৪) START-APK.bat-এ ডাবল-ক্লিক করুন। প্রথমবার Gradle 8.9 ইন্টারনেট থেকে নামবে।
+৫) সফল হলে dist\Noor-e-Mother-debug.apk তৈরি হবে।
+৬) BUILD-LOG.txt-এ build-এর সম্পূর্ণ log থাকবে।
+
+এই প্যাকেজে যা যুক্ত করা হয়েছে:
+- Android launcher-এর জন্য premium emerald & gold icon
+- অ্যাপ খোলার সময় Bengali JARVIS greeting
+- প্রতিদিন প্রথমবার নির্দিষ্ট welcome message; একই দিনে পরেরবার আলাদা greeting
+- স্বাগত বলার পর https://noor-e-mother.gt.tc PWA স্বয়ংক্রিয়ভাবে খোলা
+- Android native medicine alarm, ৫ মিনিট পর repeat/acknowledge flow এবং reboot reschedule-এর source
+- Android native voice input/output ও Google/Firebase integration source
+
+গুরুত্বপূর্ণ সীমাবদ্ধতা:
+- এটি debug APK তৈরি করে; Play Store release-এর জন্য আলাদা signing key ও release build প্রয়োজন।
+- Google Login-এর জন্য google-services.json এবং Firebase Console-এ সঠিক Android package/SHA fingerprint লাগবে।
+- JARVIS-এর নারী কণ্ঠ ফোনের Bengali Text-to-Speech voice availability/settings-এর উপর নির্ভরশীল।
+- Android exact alarm/notification permission ব্যবহারকারীকে ফোনে Allow করতে হবে। Vivo battery management-এ app-কে unrestricted/auto-start অনুমতি দিতে হতে পারে।
+- PWA URL-টি HTTPS-এ reachable থাকতে হবে।
+- এই environment-এ Android SDK/Windows device build চালানো হয়নি; তাই build সফল হয়েছে বলে দাবি করা হচ্ছে না। প্রথমবার চালিয়ে BUILD-LOG.txt দিয়ে কোনো error যাচাই করতে হবে।

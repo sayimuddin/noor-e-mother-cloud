@@ -1,0 +1,20 @@
+Noor-e-Mother v0.8.13 — Changed Code Only
+Files in this patch:
+- app/app.js
+- app/integrations.js
+- app/index.html
+- app/styles.css
+- app/sw.js
+
+Apply:
+1. Back up your current website files first.
+2. Extract this ZIP locally.
+3. Upload these five files to the matching app/ folder in your existing hosting.
+4. Replace only these exact files. Do not delete other folders or data.
+5. Clear site cache / hard refresh after upload.
+
+Notes:
+- Firebase Web config is retained in integrations.js as provided for project noor-e-mother-2026.
+- JARVIS: daily first-open Bengali welcome, different later greetings, language selection (Bengali/Arabic/English), voice input/output where browser/device supports it, and spoken medicine reminders at the app's existing 5-minute repeat interval while the app is running.
+- AI responses require the already configured backend AI provider; voice features depend on browser/device speech support.
+- This is a code patch, not a claim that live hosting or real-device QA has been completed.

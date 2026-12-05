@@ -1,0 +1,1 @@
+﻿v0.8.8 Fix: PowerShell-এর সংরক্ষিত read-only $HOME automatic variable-কে ভুল করে loop variable হিসেবে ব্যবহার করা হয়েছিল। এখন সেটি $candidateHome করা হয়েছে। নতুন SETUP-NOOR-E-MOTHER.bat চালান।
